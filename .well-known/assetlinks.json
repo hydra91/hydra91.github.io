@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.hydra91.twa",
+        "sha256_cert_fingerprints": ["4A:98:A1:02:C9:B2:DF:01:CA:F2:43:14:36:3A:5C:D3:55:33:25:E6:6A:D3:7C:4B:A1:53:75:0F:B2:46:2D:46"]
+      }
+    }]
