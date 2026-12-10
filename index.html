@@ -46,7 +46,7 @@ nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:
 }
 
 .hero{
-  border-radius:28px;padding:2px;margin-bottom:36px;
+  border-radius:28px;padding:2px;margin-bottom:38px;
   background:linear-gradient(125deg,var(--c),var(--p),var(--pk),var(--gd),var(--bl));
   background-size:300% 300%;animation:hb 8s ease infinite;
   box-shadow:0 20px 55px rgba(0,0,0,.6)
@@ -105,6 +105,45 @@ h1{
 .sttl{font-size:1.15rem;font-weight:900;letter-spacing:.8px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .sttl span{background:linear-gradient(90deg,var(--c),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 
+/* SCREENSHOT GALLERY */
+#ssWrap{margin-bottom:38px}
+.ss-hint{font-size:.78rem;color:var(--m);margin:-10px 0 14px}
+.ss-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.ss-card{
+  background:var(--card);border:1px solid var(--b);border-radius:24px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;cursor:pointer;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+.ss-card:hover{
+  transform:translateY(-4px);border-color:rgba(0,245,212,.55);
+  box-shadow:0 14px 32px rgba(0,245,212,.18)
+}
+.phone{
+  position:relative;border-radius:18px;overflow:hidden;
+  background:#070a1e;border:2px solid rgba(255,255,255,.12);
+  aspect-ratio:9/18.5;display:grid;place-items:center
+}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ss-cap{text-align:center;font-size:.82rem;font-weight:800;color:#e6ecff}
+.ss-cap small{display:block;font-size:.72rem;font-weight:500;color:var(--m);margin-top:2px}
+
+/* LIGHTBOX ZOOM */
+.lb{
+  position:fixed;inset:0;z-index:200;background:rgba(3,5,18,.92);backdrop-filter:blur(10px);
+  display:none;place-items:center;padding:20px;cursor:zoom-out
+}
+.lb.on{display:grid}
+.lb img{
+  max-width:min(94vw,430px);max-height:86vh;border-radius:20px;
+  border:2px solid rgba(0,245,212,.5);box-shadow:0 20px 60px rgba(0,0,0,.8)
+}
+.lb-x{
+  position:fixed;top:16px;right:18px;width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--b);background:rgba(16,21,50,.9);color:#fff;font-size:1.1rem;cursor:pointer
+}
+
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:36px}
 .fc{
   background:var(--card);border:1px solid var(--b);border-radius:20px;padding:18px;
@@ -134,6 +173,14 @@ footer{text-align:center;color:var(--m);font-size:.78rem;padding-top:16px;border
 footer a{color:var(--c);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
+@media(max-width:720px){
+  .ss-grid{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:8px;scrollbar-width:none
+  }
+  .ss-grid::-webkit-scrollbar{display:none}
+  .ss-card{flex:0 0 74%;max-width:270px;scroll-snap-align:center}
+}
 @media(max-width:520px){
   .hero-in{padding:32px 18px}
   nav{margin-bottom:26px}
@@ -183,6 +230,31 @@ footer a:hover{text-decoration:underline}
         <span>📱 Layar Penuh (Fullscreen)</span>
         <span>🔐 Kunci PIN 4 Digit</span>
         <span>📡 Jalan Tanpa Internet</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ssWrap">
+    <h2 class="sttl">📱 <span>Tampilan Aplikasi</span></h2>
+    <p class="ss-hint">Ketuk gambar untuk memperbesar • Geser ke samping di HP</p>
+    <div class="ss-grid">
+      <div class="ss-card" onclick="zoomSS(this)">
+        <div class="phone">
+          <img src="./ss1.png" alt="Dashboard NeoBonKu" loading="lazy" onerror="ssErr(this,'./ss1.jpg')">
+        </div>
+        <div class="ss-cap">Dashboard Neon<small>Pantau saldo bersih, piutang & hutang</small></div>
+      </div>
+      <div class="ss-card" onclick="zoomSS(this)">
+        <div class="phone">
+          <img src="./ss2.png" alt="Kelola Cicilan & Tambah Bon" loading="lazy" onerror="ssErr(this,'./ss2.jpg')">
+        </div>
+        <div class="ss-cap">Cicilan & Tambah Bon<small>Riwayat mutasi lengkap & pengingat WA</small></div>
+      </div>
+      <div class="ss-card" onclick="zoomSS(this)">
+        <div class="phone">
+          <img src="./ss3.png" alt="Cloud Sync & Kunci PIN" loading="lazy" onerror="ssErr(this,'./ss3.jpg')">
+        </div>
+        <div class="ss-cap">Cloud Sync & PIN<small>Auto-backup Google & privasi 4 digit</small></div>
       </div>
     </div>
   </section>
@@ -249,5 +321,36 @@ footer a:hover{text-decoration:underline}
     <p>© 2026 NeoBonKu • Dibangun oleh <a href="https://github.com/hydra91" target="_blank">hydra91</a> • <a href="https://github.com/hydra91/neo-ledger/releases" target="_blank">Semua Rilis APK</a></p>
   </footer>
 </div>
+
+<div class="lb" id="lb" onclick="closeLB()">
+  <button class="lb-x" aria-label="Tutup">✕</button>
+  <img id="lbImg" src="" alt="Preview NeoBonKu">
+</div>
+
+<script>
+function ssErr(img, altSrc){
+  if(!img.dataset.tried){
+    img.dataset.tried = '1';
+    img.src = altSrc;
+  }else{
+    const card = img.closest('.ss-card');
+    if(card) card.remove();
+    if(!document.querySelector('.ss-card')){
+      const wrap = document.getElementById('ssWrap');
+      if(wrap) wrap.style.display = 'none';
+    }
+  }
+}
+function zoomSS(card){
+  const img = card.querySelector('img');
+  if(!img) return;
+  document.getElementById('lbImg').src = img.src;
+  document.getElementById('lb').classList.add('on');
+}
+function closeLB(){
+  document.getElementById('lb').classList.remove('on');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLB(); });
+</script>
 </body>
 </html>
