@@ -126,4 +126,128 @@ h1{
 .st h4{font-size:.92rem;margin-bottom:5px}
 .st p{font-size:.8rem;color:var(--m)}
 .tip{
-  margin-top:14px;padding:12px 14
+  margin-top:14px;padding:12px 14px;border-radius:13px;font-size:.8rem;color:#d8e2ff;
+  background:rgba(155,93,229,.14);border-left:3px solid var(--pk)
+}
+
+footer{text-align:center;color:var(--m);font-size:.78rem;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+footer a{color:var(--c);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:520px){
+  .hero-in{padding:32px 18px}
+  nav{margin-bottom:26px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="https://hydra91.github.io/neo-ledger/">
+      <span class="brand-ic">
+        <img src="https://hydra91.github.io/neo-ledger/icon.png" alt="NeoBonKu" onerror="this.remove();this.parentElement.textContent='⚡'">
+      </span>
+      NeoBonKu
+    </a>
+    <span class="ver-pill">v1.0 Cloud Edition</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div class="app-icon">
+        <div class="app-icon-in">
+          <img src="https://hydra91.github.io/neo-ledger/icon.png" alt="Ikon NeoBonKu" onerror="this.remove();this.parentElement.textContent='⚡'">
+        </div>
+      </div>
+      <div class="badge">⚡ GRATIS • TANPA IKLAN • CLOUD SYNC</div>
+      <h1>NeoBonKu</h1>
+      <p class="sub">Aplikasi pencatat bon, hutang & piutang futuristik. Pantau cicilan, kirim pengingat WhatsApp dalam sekali ketuk, dan simpan catatan otomatis ke akun Google kamu.</p>
+
+      <div class="cta">
+        <a class="btn btn-apk" href="https://github.com/hydra91/neo-ledger/releases/latest/download/neobonku.apk">
+          ⬇️ Unduh APK Android
+        </a>
+        <a class="btn btn-web" href="https://hydra91.github.io/neo-ledger/">
+          🌐 Buka Versi Web / iPhone
+        </a>
+      </div>
+
+      <div class="pills">
+        <span>☁️ Auto-Backup Akun Google</span>
+        <span>📱 Layar Penuh (Fullscreen)</span>
+        <span>🔐 Kunci PIN 4 Digit</span>
+        <span>📡 Jalan Tanpa Internet</span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sttl">✦ <span>Fitur Unggulan</span></h2>
+  <section class="feats">
+    <div class="fc">
+      <div class="fi">☁️</div>
+      <h3>Sinkronisasi Akun Google</h3>
+      <p>Setiap pengguna login dengan akun Google masing-masing. Data tersimpan otomatis di cloud, terpisah per akun, dan sinkron lintas HP.</p>
+    </div>
+    <div class="fc">
+      <div class="fi">💳</div>
+      <h3>Cicilan & Tambah Bon</h3>
+      <p>Catat pembayaran sebagian, lunasi penuh dengan efek perayaan, atau tambah bon baru langsung di orang yang sama lengkap dengan riwayat.</p>
+    </div>
+    <div class="fc">
+      <div class="fi">💬</div>
+      <h3>Pengingat WhatsApp 1 Klik</h3>
+      <p>Kirim pesan pengingat nominal dan sisa tagihan langsung ke WhatsApp tujuan tanpa perlu mengetik ulang.</p>
+    </div>
+    <div class="fc">
+      <div class="fi">🚨</div>
+      <h3>Radar Jatuh Tempo</h3>
+      <p>Otomatis menandai catatan yang melewati tenggat waktu serta menghitung posisi keuangan bersih (surplus/defisit) secara real-time.</p>
+    </div>
+    <div class="fc">
+      <div class="fi">🔐</div>
+      <h3>Kunci PIN Privasi</h3>
+      <p>Lindungi catatan bon kamu dengan kunci layar PIN 4 digit agar tidak mudah diintip saat HP dipinjam orang lain.</p>
+    </div>
+    <div class="fc">
+      <div class="fi">💾</div>
+      <h3>Backup Fleksibel & Offline</h3>
+      <p>Tetap bisa dibuka saat offline, ditambah fitur ekspor/impor file JSON maupun salin teks backup kapan saja.</p>
+    </div>
+  </section>
+
+  <section class="guide">
+    <h2 class="sttl" style="margin-bottom:6px">📲 <span>Cara Pasang di HP</span></h2>
+    <div class="steps">
+      <div class="st">
+        <b>LANGKAH 1</b>
+        <h4>Unduh File APK</h4>
+        <p>Ketuk tombol <b>Unduh APK Android</b> di atas untuk menyimpan file <code>neobonku.apk</code> ke HP kamu.</p>
+      </div>
+      <div class="st">
+        <b>LANGKAH 2</b>
+        <h4>Pasang Aplikasi</h4>
+        <p>Buka file yang selesai diunduh lalu pilih <b>Instal</b>. Jika muncul peringatan Play Protect karena dari luar Play Store, pilih <b>Detail selengkapnya → Tetap instal</b>.</p>
+      </div>
+      <div class="st">
+        <b>LANGKAH 3</b>
+        <h4>Login Google</h4>
+        <p>Buka <b>NeoBonKu</b>, ketuk <b>Login Google</b> di pojok kanan atas agar semua catatan otomatis ter-backup ke cloud.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <b>Pengguna iPhone (iOS) atau ingin tanpa download APK?</b> Cukup ketuk <b>Buka Versi Web / iPhone</b> → di Safari pilih tombol <b>Bagikan (Share) → Tambah ke Layar Utama</b> (atau di Chrome Android pilih <b>Titik Tiga → Instal aplikasi</b>).
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 NeoBonKu • Dibangun oleh <a href="https://github.com/hydra91" target="_blank">hydra91</a> • <a href="https://github.com/hydra91/neo-ledger/releases" target="_blank">Semua Rilis APK</a></p>
+  </footer>
+</div>
+</body>
+</html>
