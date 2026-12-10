@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050614">
+<title>Unduh NeoBonKu — Aplikasi Catat Hutang & Piutang</title>
+<meta name="description" content="Download gratis NeoBonKu Cloud Edition untuk Android & Web. Catat hutang piutang, cicilan, pengingat WA, dan auto-sync akun Google.">
+<link rel="icon" type="image/png" href="https://hydra91.github.io/neo-ledger/icon.png">
+<style>
+:root{
+  --bg:#050614;--card:rgba(16,21,50,.72);--b:rgba(255,255,255,.14);
+  --t:#f4f7ff;--m:#9aa6d1;--c:#00f5d4;--bl:#00bbf9;--p:#9b5de5;--pk:#f15bb5;--gd:#fee440
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden;line-height:1.55
+}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 15%,#1b0d42 0%,#07091b 55%,#03040c 100%)}
+.grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(0,245,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(155,93,229,.05) 1px,transparent 1px);
+  background-size:36px 36px
+}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.42;z-index:-2;animation:fl 12s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;background:var(--pk);top:-80px;left:-80px}
+.o2{width:320px;height:320px;background:var(--c);top:25%;right:-100px;animation-delay:-4s}
+.o3{width:280px;height:280px;background:var(--p);bottom:-80px;left:15%;animation-delay:-8s}
+@keyframes fl{to{transform:translate(26px,-22px) scale(1.1)}}
+
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px}
+
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--t);font-weight:900;letter-spacing:1.2px;font-size:1.05rem}
+.brand-ic{
+  width:38px;height:38px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,var(--c),var(--p),var(--pk));
+  display:grid;place-items:center;box-shadow:0 0 18px rgba(0,245,212,.4)
+}
+.brand-ic img{width:100%;height:100%;object-fit:cover}
+.ver-pill{
+  font-size:.75rem;font-weight:800;color:var(--c);
+  background:rgba(0,245,212,.12);border:1px solid rgba(0,245,212,.38);
+  padding:6px 13px;border-radius:99px
+}
+
+.hero{
+  border-radius:28px;padding:2px;margin-bottom:36px;
+  background:linear-gradient(125deg,var(--c),var(--p),var(--pk),var(--gd),var(--bl));
+  background-size:300% 300%;animation:hb 8s ease infinite;
+  box-shadow:0 20px 55px rgba(0,0,0,.6)
+}
+@keyframes hb{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hero-in{
+  background:linear-gradient(150deg,rgba(11,15,40,.95),rgba(20,12,44,.93));
+  border-radius:26px;padding:42px 26px;text-align:center;
+  display:flex;flex-direction:column;align-items:center
+}
+.app-icon{
+  width:96px;height:96px;border-radius:26px;padding:3px;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--c),var(--pk),var(--gd));
+  box-shadow:0 0 36px rgba(0,245,212,.45)
+}
+.app-icon-in{
+  width:100%;height:100%;border-radius:23px;overflow:hidden;background:#080b22;
+  display:grid;place-items:center;font-size:2.6rem
+}
+.app-icon-in img{width:100%;height:100%;object-fit:cover}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:800;
+  color:var(--gd);background:rgba(254,228,64,.12);border:1px solid rgba(254,228,64,.38);
+  padding:5px 14px;border-radius:99px;margin-bottom:14px;letter-spacing:.5px
+}
+h1{
+  font-size:clamp(2.1rem,6.5vw,3.2rem);font-weight:900;letter-spacing:1.5px;line-height:1.12;margin-bottom:12px;
+  background:linear-gradient(90deg,#fff,var(--c),var(--pk),var(--gd));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.sub{max-width:580px;color:var(--m);font-size:clamp(.95rem,2.6vw,1.08rem);margin-bottom:28px}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%;max-width:520px;margin-bottom:24px}
+.btn{
+  flex:1 1 210px;text-decoration:none;font-weight:900;font-size:.95rem;
+  padding:15px 22px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.btn:active{transform:scale(.97)}
+.btn-apk{
+  background:linear-gradient(135deg,var(--c),var(--bl),var(--p));color:#050614;
+  box-shadow:0 10px 28px rgba(0,245,212,.38)
+}
+.btn-apk:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,245,212,.52)}
+.btn-web{
+  background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.22)
+}
+.btn-web:hover{background:rgba(255,255,255,.12);border-color:var(--c)}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pills span{
+  font-size:.75rem;color:#cfd7f5;background:rgba(255,255,255,.05);
+  border:1px solid var(--b);padding:6px 12px;border-radius:99px
+}
+
+.sttl{font-size:1.15rem;font-weight:900;letter-spacing:.8px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.sttl span{background:linear-gradient(90deg,var(--c),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:36px}
+.fc{
+  background:var(--card);border:1px solid var(--b);border-radius:20px;padding:18px;
+  backdrop-filter:blur(10px)
+}
+.fi{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;
+  background:rgba(0,245,212,.12);border:1px solid rgba(0,245,212,.3);margin-bottom:12px
+}
+.fc h3{font-size:.98rem;margin-bottom:6px;color:#fff}
+.fc p{font-size:.83rem;color:var(--m)}
+
+.guide{
+  background:var(--card);border:1px solid var(--b);border-radius:22px;padding:22px;margin-bottom:34px
+}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+.st{background:rgba(4,7,22,.55);border:1px solid rgba(255,255,255,.08);border-radius:15px;padding:15px}
+.st b{display:inline-block;font-size:.72rem;color:#050614;background:var(--c);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.st h4{font-size:.92rem;margin-bottom:5px}
+.st p{font-size:.8rem;color:var(--m)}
+.tip{
+  margin-top:14px;padding:12px 14
